@@ -1,0 +1,14 @@
+[build]
+  publish = "client/build"
+  command = "cd client && npm ci && npm run build"
+
+[build.environment]
+  NODE_VERSION = "18"
+  CI = "false"
+  REACT_APP_API_URL = "https://elearning-platform-backend.onrender.com/api"
+  REACT_APP_STRIPE_PUBLISHABLE_KEY = "pk_test_51234567890"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

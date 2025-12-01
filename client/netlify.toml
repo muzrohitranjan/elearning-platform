@@ -1,12 +1,21 @@
 [build]
   publish = "build"
   command = "npm run build"
+  base = "client"
 
 [build.environment]
   NODE_VERSION = "18"
   CI = "false"
+  REACT_APP_API_URL = "https://your-actual-backend-url.com/api"
+  REACT_APP_STRIPE_PUBLISHABLE_KEY = "pk_test_your_actual_stripe_publishable_key"
 
 [[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
